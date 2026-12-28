@@ -1,0 +1,27 @@
+name: Windows release
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify package
+        run: |
+          python release.py
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python -m zipfile -t out/Aurum-Remnants-Win11-x64.zip
+      - name: Publish new tagged release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$env:GITHUB_REF_NAME" --json tagName
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          gh release create "$env:GITHUB_REF_NAME" --verify-tag --title "Aurum Remnants $env:GITHUB_REF_NAME" --notes-file CHANGELOG.md out/Aurum-Remnants-Win11-x64.zip out/Aurum-Remnants-Win11-x64.zip.sha256
