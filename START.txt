@@ -1,0 +1,23 @@
+AURUM REMNANTS • Windows 11 x64 • 1920 × 1080
+
+1. Zamknij poprzednią wersję Aurum również w zasobniku systemowym. Rozpakuj cały ZIP do nowego folderu. Uruchom Aurum-Remnants.exe bez uprawnień administratora. To niepodpisana wersja testowa. Nie wyłączaj zabezpieczeń Windows.
+2. Wybierz właściwą ligę. Przy pierwszym uruchomieniu poczekaj na pobranie danych, zwłaszcza run i Lineage Gems. Sprawdź kurs oraz stan kategorii. Włącz angielski interfejs PoE2 i okno bez ramek na głównym ekranie.
+3. Kliknij „Test nakładki”. Przykładowe ceny z napisem TEST powinny zniknąć po jednym kliknięciu. F8 przywraca panel, tak samo jak dwuklik na ikonie programu w zasobniku.
+4. W grze otwórz Runeshape Combinations. Odsuń kursor od nagród i wciśnij F4. Skrót wykonuje jeden lokalny odczyt lewego panelu. Po przewinięciu listy naciśnij go ponownie. Kliknięcie myszą w dowolnym miejscu chowa ceny i anuluje oczekujący wynik. Gra nadal otrzymuje kliknięcie. Nie trzeba używać innego klawisza.
+5. F8 otwiera ustawienia i ostatnie wyniki. Możesz zmienić oba skróty, walutę, ranking, kolory, alarm i pozycję. F4 i F8 są globalne. Wybierz przyciski wolne w grze.
+
+CENY
+Program sprawdza 24 kategorie publicznego API poe.ninja dla wybranej ligi przy uruchomieniu, zmianie ligi i co 5 minut podczas pracy. Używa nagłówków pamięci podręcznej oraz ETag. Serwer może zwracać te same dane przez godzinę lub dłużej. Przy niedostępności źródła program może zachować wcześniejsze wyceny do 24 h. Ręczne korekty obowiązują do ich usunięcia. Kurs chaosów oznacza liczbę Chaos Orb za 1 Divine Orb. W razie braku przelicznika wynik jest w Divine.
+★ wyróżnia najwyższą rozpoznaną wartość ogółem lub na runę. Cena na ekranie dotyczy całego stosu. R oznacza przeliczenie na jedną runę. Warianty o różnych cenach otrzymują zakres, bez gwiazdki. ≈ oznacza poprawioną pisownię. ? oznacza brak nazwy, niejednoznaczny odczyt lub brak ceny. Przed wyborem sprawdź stos i nazwę. Ogólne nagrody losowe, np. losowy gem bez nazwy, nie mają jednej wyceny.
+Panel cenowy nie zastępuje transakcji na giełdzie. Nazwy gemów Lineage, poziomy Uncut oraz odmiany run mają osobne ceny, jeżeli są dostępne w danej lidze.
+
+AKTUALIZACJE
+Wersja z GitHub Releases otrzymuje automatycznie adres repozytorium z pliku github.txt. W paczce lokalnej po publikacji wpisz w „Aktualizacje z GitHuba” pełny adres zaufanego repozytorium, np. https://github.com/TWOJ_LOGIN/Aurum-Remnants. Kliknij „Sprawdź aktualizacje”. Jeśli dostępna jest nowsza wersja, wybierz „Pobierz paczkę” i potwierdź właściciela. Aplikacja sprawdzi SHA-256 i otworzy nowy folder. Zamknij starszą wersję i uruchom nowy plik EXE. Nie ma automatycznego uruchamiania pobranego kodu.
+Ustawienia i cache cen są przechowywane oddzielnie od 0.1 w %LOCALAPPDATA%\AurumPoE2\remnants.json. Program nie wysyła zrzutów ekranu, nie loguje kliknięć i nie wymaga hasła do gry. Sprawdzanie wersji korzysta z publicznego API GitHuba.
+
+W razie problemów sprawdź komplet plików, Microsoft Edge WebView2 Runtime oraz Visual C++ Redistributable x64.
+https://developer.microsoft.com/microsoft-edge/webview2/
+https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist
+https://poe.ninja/docs/api
+https://www.pathofexile.com/developer/docs
+This product isn't affiliated with or endorsed by Grinding Gear Games in any way.

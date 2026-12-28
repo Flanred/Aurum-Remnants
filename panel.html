@@ -1,0 +1,192 @@
+<!doctype html><html lang="pl"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';"><title>Aurum • Remnants</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--g:#f3ca84;--mut:#b2ada5;--line:#39342c}
+body{margin:0 auto;max-width:980px;background:radial-gradient(ellipse at 90% 0,#30281e 0,transparent 52%),#101012;color:#f8f2e7;font:14px/1.5 "Segoe UI",sans-serif;min-height:100vh;padding:20px 25px}button,input,select{background:#1b1b1d;border:1px solid #49433b;border-radius:6px;color:inherit;font:inherit;min-width:0;padding:8px 11px}button,select,summary{cursor:pointer}button{background:#28241e;color:var(--g);font-weight:600}button:hover,select:hover{border-color:var(--g)}button:disabled{opacity:.55}button.gold{background:linear-gradient(110deg,#f6d79e,#dbad63);color:#251c10;border-color:#ffc978}.spread,.row,header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread,header{justify-content:space-between}#brand{font:22px Georgia;color:var(--g);letter-spacing:4px}small,.muted,label,p{color:var(--mut);font-size:12px}p{margin:6px 0}.box,.entry,details{margin-top:14px;padding:15px 17px;border-radius:9px;border:1px solid var(--line);background:linear-gradient(120deg,#201f20,#19191b)}h1{font:normal 28px Georgia;margin:0}h3{margin:0;font:600 11px 'Segoe UI',sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--g)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.grid>*{min-width:0}.stats b{font-size:18px;font-weight:600;display:block}.stats>div{border-left:2px solid #695536;padding-left:13px}.stats>div:first-child{border-color:var(--g)}.divider{border-bottom:1px solid var(--line);margin:14px 0}label input,label select{display:block;color:white;width:100%;margin-top:4px;font-size:14px}input[type=color]{height:39px;padding:3px}input[type=checkbox]{display:inline;width:auto}summary{font-weight:600;color:#e5c992}.entry{display:flex;align-items:center;gap:12px;margin-top:8px;padding:11px 15px}.entry.top{border-color:#957240;background:linear-gradient(110deg,#382c1b,#211e19)}.entry b{font-size:15px}.entry strong{font-size:18px;font-weight:600;text-align:right}.entry.top strong,.accent{color:var(--g)}.entry .grow{overflow-wrap:anywhere}.grow{flex:1;min-width:0}.sm{font-size:12px;padding:6px 9px}kbd,.tag{font:600 12px Consolas,monospace;margin:0 4px;color:var(--g);padding:4px 7px;border-radius:4px;border:1px solid #5b4b33;background:#282219}.tag{display:inline-block;font:12px 'Segoe UI',sans-serif}.green{color:#97d8b7}.topline{margin:20px 0 10px}.hidden{display:none!important}.gap{margin-top:12px}#msg{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);padding:11px 16px;border:1px solid #957240;border-radius:7px;background:#282219;color:var(--g);max-width:90%;z-index:5}#msg:empty{display:none}.entry svg{flex-shrink:0}#league{max-width:255px}.blank{text-align:center;border:1px dashed #474033;border-radius:8px;padding:23px 10px;margin-top:12px}#log{text-align:right}#manualList{max-height:160px;overflow:auto}#manualList>div{margin-top:6px}.tn{font-variant-numeric:tabular-nums}footer{margin-top:15px;color:#938f85;font-size:11px}details[open] summary{margin-bottom:14px}
+@media(max-width:650px){body{padding:14px}.grid.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:14px}.stats>div{padding-left:6px}.entry{padding:10px;gap:6px}.entry strong,.entry b{font-size:14px}.entry svg{display:none}.entry small{font-size:11px}#log{text-align:left}.box{padding:12px}}
+</style>
+<body><header><div class="row"><svg width="35" height="42" viewBox="0 0 40 48" fill="none" stroke="#e9c07a" stroke-width="1.5"><path d="M20 2 38 24 20 46 2 24Z M20 9 31 32 20 25 9 32Z M2 24h11m14 0h11M20 25v21"/><path fill="#f3d9a1" d="m20 13 3 8-3 3-3-3Z"/></svg><div><div id="brand">AURUM</div><small>REMNANTS &nbsp; / &nbsp; <span id="ver">0.2.0</span></small></div></div><div class="row"><select id="league" onchange="switchLeague()" title="Liga"></select><button id="test" onclick="send('test')">Test nakładki</button><button id="hide" class="gold" onclick="send('hide')">Ukryj</button></div></header>
+<div class="box"><div class="spread"><div><h3>poe.ninja &nbsp; / &nbsp; co 5 minut</h3><div id="rate" class="accent tn"></div></div><div id="log" class="muted"></div></div><div class="grid stats tn" id="stats"></div><div class="spread"><small id="status"></small><small id="fresh"></small></div></div>
+<div class="spread topline"><h1>Wycena Remnantu</h1><div class="row"><select id="mode" onchange="controls()"><option value="total">Najwyższa wartość</option><option value="per">Wartość na runę</option></select><select id="unit" onchange="controls()"><option value="c">Chaos</option><option value="div">Divine</option><option value="ex">Exalted</option></select></div></div>
+<div class="muted" id="tip"></div><div id="results"></div>
+<div id="correct" class="box hidden"><h3>Korekta odczytu</h3><div class="row gap"><input class="grow" id="exact" list="catalog" placeholder="Nazwa nagrody"><input type="number" id="amount" min="1" style="width:75px"><button onclick="correct()">Zastosuj</button><button onclick="closeEdit()">Anuluj</button></div><small>Korekta dotyczy ostatniego skanu w panelu.</small></div>
+<details id="settings"><summary>Ustawienia nakładki</summary><div class="grid settings"><label>Skanuj Remnant<select id="scanKey"></select></label><label>Panel<select id="panelKey"></select></label><label>Widoczność<select id="secs"><option value="0">Do kliknięcia</option><option value="5">Klik lub 5 s</option><option value="15">Klik lub 15 s</option><option value="30">Klik lub 30 s</option></select></label><label>Wyróżnienie<input type="color" id="best"></label><label>Pozostałe ceny<input type="color" id="other"></label><label>Rozmiar pisma w px<input type="number" id="font"></label><label>Przesunięcie cen w px<input type="number" id="shift"></label><label>Przesunięcie skanu X<input type="number" id="dx"></label><label>Przesunięcie skanu Y<input type="number" id="dy"></label><label>Alarm od wartości w div<input type="number" id="threshold" min="0" step="any"></label><label><input type="checkbox" id="sound"> Dźwięk nagrody</label><button class="gold" onclick="configure()">Zapisz</button></div></details>
+<details><summary>Korekta cen i brakujące wyceny</summary><p>Własna cena za 1 sztukę w Divine ma pierwszeństwo do usunięcia. Kurs chaosów wpisz jako liczbę chaosów za 1 Divine.</p><div class="row gap"><input class="grow" id="custom" list="catalog" placeholder="Nazwa z gry"><input id="price" style="width:104px" placeholder="div / szt."><button onclick="manual()">Zapisz</button></div><div class="row gap"><input id="chaos" placeholder="Chaos za 1 Divine"><button onclick="manual(true)">Ustaw kurs</button></div><div id="manualList"></div></details>
+<details><summary>Aktualizacje z GitHuba</summary><div class="row"><input class="grow" id="repo" placeholder="właściciel/Aurum-Remnants"><button id="check" onclick="update(false)">Sprawdź aktualizacje</button></div><div class="row gap"><span id="upInfo" class="muted"></span><button class="hidden gold" id="download" onclick="update(true)">Pobierz paczkę</button></div><p>Wpisz tylko zaufane repozytorium. Nowe wersje trafiają do oddzielnych folderów. Ustawienia są wspólne.</p></details>
+<footer>This product isn't affiliated with or endorsed by Grinding Gear Games in any way. &nbsp; • &nbsp; Ceny orientacyjne z poe.ninja</footer><datalist id="catalog"></datalist><div id="msg"></div>
+<script>
+
+'use strict'
+const host=window.chrome?.webview,send=(op,data={})=>host?.postMessage({op,...data}),$=id=>document.getElementById(id),val=id=>$(id).value.trim(),num=id=>Number(val(id).replace(',','.')),esc=s=>String(s??'').replace(/[<>"'&]/g,z=>'&#'+z.charCodeAt(0)+';'),fmt=n=>Number.isFinite(n)?n.toLocaleString('pl-PL',{maximumFractionDigits:n>=1?2:5}):'—',time=n=>new Date(n).toLocaleTimeString('pl-PL'),U={c:'Chaos Orb',div:'Divine Orb',ex:'Exalted Orb'}
+let S={league:'Conquerors of Wraeclast',scanKey:4,panelKey:8,mode:'total',unit:'c',secs:0,best:'#f3ca84',other:'#c5eadc',dx:0,dy:0,shift:0,font:16,threshold:1,sound:false,profiles:{},repo:''}
+let P,rows=[],dict=new Map(),prices=new Map(),cached=0,edit=-1,parsed=[],demo=false,loading=false,done=new Set(),lastCheck=0,warning='',toastId,started=0,oldest=0
+function toast(m){$('msg').textContent=m;clearTimeout(toastId);toastId=setTimeout(()=>$('msg').textContent='',6000)}
+function save(){send('save',{json:JSON.stringify(S)})}
+function profile(){
+ P=S.profiles['@'+S.league]??={cats:{},manual:{},last:0}
+ rows=[];parsed=[];lastCheck=0;warning='';done.clear();closeEdit();rebuild();status();results()
+}
+function leagueOptions(ids){$('league').innerHTML=Array.from(new Set([S.league,...ids])).map(n=>'<option>'+esc(n)+'</option>').join('')}
+function switchLeague(){S.league=val('league');profile();save();send('market',{league:S.league})}
+function init(v){
+ try{Object.assign(S,JSON.parse(v.json))}catch{toast('Nie udało się odczytać profilu.')}
+ if(v.repository)S.repo=v.repository
+ $('ver').textContent=v.version
+ leagueOptions(['Conquerors of Wraeclast','HC Conquerors of Wraeclast','Standard','Hardcore','Early Access','HC Early Access'])
+ for(let id of ['scanKey','panelKey'])$(id).innerHTML=Array.from({length:11},(_,i)=>`<option value="${i+1}">F${i+1}</option>`).join('')
+ for(let k of Object.keys(S))if($(k))$(k).value=S[k]
+ $('sound').checked=S.sound
+ profile();bind();send('market',{league:S.league})
+}
+function bind(){
+ send('settings',{keys:[S.scanKey,S.panelKey],dx:S.dx,dy:S.dy})
+ $('tip').innerHTML=`<kbd>F${S.scanKey}</kbd> odczytuje nagrody. <b class="accent">Dowolny klik chowa ceny.</b> <kbd>F${S.panelKey}</kbd> otwiera panel.`
+ $('hide').textContent='Ukryj  ·  F'+S.panelKey
+}
+function configure(){
+ if(num('scanKey')===num('panelKey'))return toast('Wybierz dwa różne klawisze.')
+ for(let [k,min,max] of [['scanKey',1,11],['panelKey',1,11],['secs',0,30],['dx',0,800],['dy',0,270],['shift',-350,800],['font',11,25]]){
+  S[k]=Math.max(min,Math.min(max,Math.round(num(k)||0)));$(k).value=S[k]
+ }
+ S.best=val('best');S.other=val('other');S.threshold=Math.max(0,num('threshold')||0);S.sound=$('sound').checked;bind();save();toast('Zapisano ustawienia.');$('settings').open=false
+}
+function controls(){S.mode=val('mode');S.unit=val('unit');save();results()}
+const canon=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')
+function feed(v){
+ if(v.league!==S.league)return
+ let f=JSON.parse(v.raw),meta=new Map((f.items||[]).map(x=>[x.id,x.name])),r=f.core?.rates||{},ref=f.core?.primary=='divine'?1:(f.lines?.find(x=>x.id=='divine')?.primaryValue||(r.divine?1/r.divine:0))
+ if(!ref||!Array.isArray(f.lines))return
+ let list=[]
+ for(let row of f.lines){
+  let n=meta.get(row.id)||row.name,value=Number(row.primaryValue)/ref
+  if(!n||!(value>0&&Number.isFinite(value)))continue
+  list.push([n,value,row.itemId||''])
+ }
+ if(v.type==='Currency')for(let [id,n] of [['chaos',U.c],['exalted',U.ex]])if(r[id]>0&&!list.some(a=>a[0]==n))list.push([n,1/(r[id]*ref),''])
+ if(list.length){P.cats[v.type]={t:Date.now(),list};done.add(v.type);cached=0}
+ status()
+}
+function rebuild(){
+ cached=Date.now();dict.clear();prices.clear();oldest=0
+ function put(n,v,manual=false){
+  let k=canon(n);if(!k)return
+  let a=prices.get(k);if(!a||manual){a={n,min:v,max:v,manual};prices.set(k,a);dict.set(k,n)}
+  else{a.min=Math.min(a.min,v);a.max=Math.max(a.max,v)}
+ }
+ for(let group of Object.values(P.cats))if(Date.now()-group.t<86400000){
+  oldest=Math.min(oldest||group.t,group.t)
+  for(let [n,v,full] of group.list){put(n,v);if(full&&canon(full)!=canon(n))put(full,v)}
+ }
+ for(let [n,v] of Object.entries(P.manual))put(n,v,true)
+ put(U.div,1,true)
+ for(let n of Object.values(U))dict.set(canon(n),n)
+ $('catalog').innerHTML=Array.from(dict.values()).sort().map(n=>'<option value="'+esc(n)+'"></option>').join('')
+ $('manualList').innerHTML=Object.entries(P.manual).map(([n,v],i)=>`<div class="spread"><span>${esc(n)} • ${fmt(v)} div</span><button class="sm" onclick="removePrice(${i})">Usuń</button></div>`).join('')
+}
+function manual(fx=false){
+ let n=fx?U.c:val('custom'),v=fx?1/num('chaos'):num('price')
+ if(!canon(n)||n in Object.prototype||canon(n)==canon(U.div)||!(v>0&&isFinite(v)))return toast('Sprawdź nazwę i cenę.')
+ let old=Object.keys(P.manual).find(k=>canon(k)==canon(n));if(old)delete P.manual[old]
+ P.manual[dict.get(canon(n))||n]=v;save();rebuild();status();results();toast('Zapisano cenę własną.')
+}
+function removePrice(i){delete P.manual[Object.keys(P.manual)[i]];save();rebuild();status();results()}
+function rate(n){let a=prices.get(canon(n));return a&&a.min===a.max?a.min:NaN}
+function unit(v){if(!isFinite(v))return '?';let r=rate(U[S.unit]);return r?fmt(v/r)+' '+S.unit:fmt(v)+' div'}
+function status(){
+ let count=k=>P.cats[k]&&Date.now()-P.cats[k].t<86400000?P.cats[k].list.length:0
+ let total=Object.keys(P.cats).reduce((a,k)=>a+count(k),0)
+ $('stats').innerHTML=[['Wszystkie wyceny',total],['Runy',count('Runes')],['Lineage Gems',count('LineageSupportGems')]].map(([n,v])=>`<div><small>${n}</small><b>${fmt(v)}</b></div>`).join('')
+ $('rate').textContent='1 div = '+fmt(1/rate(U.c))+' c  /  '+fmt(1/rate(U.ex))+' ex'
+ $('log').textContent=loading?'Sprawdzam • '+done.size+'/24':lastCheck?'Sprawdzono o '+time(lastCheck):P.last?'Ostatni zapis • '+time(P.last):'Oczekiwanie na ceny'
+ $('status').textContent=warning||((loading?'Pobieranie w tle':done.size+' z 24 kategorii')+(Object.keys(P.manual).length?' • własne ceny':''))
+ $('fresh').textContent=oldest&&Date.now()-oldest>900000?'Starsze dane • wyceny z pamięci do 24 h':''
+}
+function distance(a,b,limit){
+ if(Math.abs(a.length-b.length)>limit)return 99
+ let prev=Array.from({length:b.length+1},(_,i)=>i)
+ for(let i=1;i<=a.length;i++){
+  let cur=[i],low=i
+  for(let j=1;j<=b.length;j++){let v=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));cur.push(v);low=Math.min(low,v)}
+  if(low>limit)return 99
+  prev=cur
+ }
+ return prev[b.length]
+}
+function parse(raw){
+ let text=raw.trim().replace(/[×✕]/g,'x')
+ let m=text.match(/^(\d{1,5})\s*[xX]\s*(.+)$/),q=m?Number(m[1]):1
+ if(m)text=m[2]
+ text=text.replace(/^(?:Lineage|Lingering)(?:\s+Support)?\s+Gem\s*[:–-]?\s+/i,'').replace(/\s+\(?(?:Lineage|Lingering)(?:\s+Support)?\s+Gem\)?$/i,'').replace(/^(?:Rune|Lineage Support)\s*:\s*/i,'')
+ let lv=text.replace(/^(?:Level|Lvl?\.?)\s*(\d+)\s+Uncut\s+(Skill|Support|Spirit)\s+Gem$/i,"Uncut $2 Gem (Level $1)").match(/^Uncut\s+(Skill|Support|Spirit)\s+Gem\s*\(?(?:Level|Lvl?\.?)?\s*(\d{1,2})\)?$/i)
+ if(lv)text='Uncut '+lv[1]+' Gem (Level '+lv[2]+')'
+ let id=canon(text)
+ if(!q||!id||/^(random|unique$|lineagegem$|lineagesupportgem$|lingeringgem$|uncut\w+gem$|skilllevel)/.test(id))return null
+ if(prices.has(id))return {id,q,exact:true}
+ if(id.endsWith('support')&&prices.has(id.slice(0,-7)))return {id:id.slice(0,-7),q,exact:true}
+ if(id.length<7||/^\d/.test(id))return null
+ let limit=id.length<13?1:id.length<25?2:3,best=limit+1,next=99,found=''
+ const digits=s=>s.replace(/\D/g,''),tier=s=>s.match(/^(lesser|greater|perfect|ancient|warding|greater|grand|superior)/)?.[0]||''
+ for(let k of prices.keys()){
+  if(Math.abs(k.length-id.length)>limit||digits(k)!=digits(id))continue
+  if(tier(k)!=tier(id)&&(!tier(k)||!tier(id)))continue
+  let d=distance(k,id,limit)
+  if(d<best){next=best;best=d;found=k}else if(d<next)next=d
+ }
+ return found&&best<next&&best<=limit?{id:found,q,exact:false}:null
+}
+function resolve(r){
+ let tries=[[r.raw,r.score],[r.alt,r.altScore],[r.third,r.thirdScore]].filter(a=>a[0]).map(([s,c])=>({...parse(s),score:c||0})).filter(a=>a.id)
+ let a=tries[0],none={name:r.raw||r.alt||r.third||'Brak odczytu',q:1,n:r.n,v:NaN,label:'?',reason:'Sprawdź nazwę lub cenę'}
+ if(!a||tries.some(b=>a.id!==b.id||a.q!==b.q))return none
+ if(!r.fixed&&(tries.length<2||Math.max(...tries.map(t=>t.score))<40))return none
+ let item=prices.get(a.id),v=item.min*a.q,different=item.min!=item.max
+ let approx=!tries.some(t=>t.exact)
+ return {name:item.n,q:a.q,n:r.n,v:different?NaN:v,label:different?unit(v)+' – '+unit(item.max*a.q):(approx?'≈ ':'')+unit(v),reason:different?'Kilka wariantów':approx?'Przybliżony odczyt':item.manual&&item.n!=U.div?'Cena własna':''}
+}
+function results(){
+ if(!cached||Date.now()-cached>60000)rebuild()
+ parsed=rows.map(resolve)
+ for(let a of parsed)a.rank=S.mode=='total'?a.v:a.n?a.v/a.n:NaN
+ let max=Math.max(0,...parsed.map(a=>a.rank||0))
+ for(let a of parsed)a.best=a.rank===max&&max>0
+ $('results').innerHTML=parsed.map((a,i)=>`<div class="entry ${a.best?'top':''}"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="#e4ba70" stroke-width="1.5"><path d="M10 1 19 11 10 21 1 11Z M10 1v20M1 11h18"/></svg><div class="grow"><b>${a.q>1?a.q+' × ':''}${esc(a.name)}</b>${a.best?' <span class="accent">★</span>':''}<br><small>${a.n||'?'} run ${a.n&&a.v?' · '+unit(a.v/a.n)+' / runę':''} ${a.reason?' · '+a.reason:''}</small></div><strong>${esc(a.label)}</strong><button class="sm" onclick="editRow(${i})">Popraw</button></div>`).join('')||'<div class="blank">Otwórz <b class="accent">Runeshape Combinations</b> w grze po angielsku.<p>Odsuń kursor od nagród i użyj klawisza skanu. Tutaj pojawi się ostatni odczyt.</p></div>'
+}
+function closeEdit(){edit=-1;$('correct').classList.add('hidden')}
+function editRow(i){edit=i;$('correct').classList.remove('hidden');$('exact').value=parsed[i].name;$('amount').value=parsed[i].q;$('exact').focus()}
+function correct(){
+ let n=val('exact'),q=num('amount')
+ if(!prices.has(canon(n))||!Number.isInteger(q)||q<1||q>99999)return toast('Wybierz nazwę z ceną i poprawną liczbę sztuk.')
+ rows[edit]={raw:q+'x '+n,fixed:true,n:rows[edit].n};closeEdit();results()
+}
+function scan(z){
+ closeEdit();rows=z.rows;results()
+ let list=parsed.map((a,i)=>({text:(a.best?'★  ':'')+a.label+(S.mode=='per'&&a.n&&a.v?'  ·  '+unit(a.v/a.n)+'/R':''),color:a.best?S.best:S.other,y:z.y+rows[i].y}))
+ send('badges',{gen:z.gen,x:z.x+S.shift,list,size:S.font,alert:S.sound&&parsed.some(a=>a.v>=S.threshold),ms:S.secs*1000})
+}
+function update(download){
+ let repo=val('repo').replace(/^https:\/\/github.com\//i,'').replace(/\/$/,'')
+ if(!/^[a-z0-9][a-z0-9-]{0,38}\/Aurum-Remnants$/i.test(repo))return toast('Podaj adres repozytorium Aurum-Remnants.')
+ S.repo=repo;save();$('check').disabled=true;$('upInfo').textContent=download?'Pobieranie…':'Sprawdzam…';$('download').classList.add('hidden')
+ send('github',{repo,download})
+}
+function receive({key:k,value:v}){
+ try{
+ switch(k){
+ case 'init':init(v);break
+ case 'error':toast(v);break
+ case 'start':loading=true;started=Date.now();done.clear();warning='';status();break
+ case 'leagues':leagueOptions(JSON.parse(v).map(x=>x.id));break
+ case 'feed':feed(v);break
+ case 'end':if(v.league===S.league){
+  loading=false;lastCheck=Date.now();if(done.size)P.last=lastCheck
+  warning=v.limit?'Limit API • ponowię po przerwie':!done.size?'Brak nowych cen. Sprawdź ligę i połączenie.':done.size<24?'Dostępne kategorie • '+done.size+'/24. Brakujące ceny mogą pochodzić z pamięci.':''
+  rebuild();save();status();results()
+ }break
+ case 'rows':scan(v);break
+ case 'update':$('check').disabled=false;$('download').classList.toggle('hidden',!v.available);$('upInfo').textContent=v.text;break
+ }
+ }catch(e){toast('Błąd danych • '+e.message)}
+}
+if(host){host.addEventListener('message',e=>receive(e.data));send('init')}
+else{init({json:'{}',version:'0.2.0'});$('tip').textContent='Uruchom Aurum-Remnants.exe, aby włączyć nakładkę.'}
+</script></body></html>
+
