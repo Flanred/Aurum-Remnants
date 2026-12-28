@@ -1,0 +1,10 @@
+WebView2 SDK 1.0.2903.40 • Microsoft • LICENSE.txt and NOTICE.txt
+https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.2903.40
+Tesseract 5 native binaries with Leptonica via Tesseract 5.2.0 NuGet • Apache-2.txt and leptonica.txt
+https://www.nuget.org/packages/Tesseract/5.2.0
+https://github.com/tesseract-ocr/tesseract
+https://github.com/DanBloomberg/leptonica
+English traineddata • tessdata_fast • Apache-2.txt
+https://github.com/tesseract-ocr/tessdata_fast
+Path of Exile game names belong to Grinding Gear Games.
+Market data via https://poe.ninja/docs/api
