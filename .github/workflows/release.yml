@@ -5,23 +5,74 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  id-token: write
+  attestations: write
+concurrency: aurum-release
 jobs:
   publish:
-    runs-on: windows-latest
-    timeout-minutes: 12
+    runs-on: windows-2025
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Build and verify package
+      - name: Prepare pinned Inno Setup
+        run: |
+          $file = "$env:RUNNER_TEMP\inno.exe"
+          Invoke-WebRequest "https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe" -OutFile $file
+          if ((Get-FileHash $file).Hash -ne 'a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c') { throw 'Inno checksum' }
+          $dir = "$env:RUNNER_TEMP\iscc"
+          $p = Start-Process $file -ArgumentList "/VERYSILENT /NORESTART /CURRENTUSER /DIR=""$dir""" -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or !(Test-Path "$dir\ISCC.exe")) { throw 'Inno Setup unavailable' }
+          $dir >> $env:GITHUB_PATH
+      - name: Build installer and portable ZIP
+        id: build
         run: |
           python release.py
           if ($LASTEXITCODE -ne 0) { exit 1 }
           python -m zipfile -t out/Aurum-Remnants-Win11-x64.zip
-      - name: Publish new tagged release
+      - name: Test installation, updater, reinstall and uninstall
+        run: |
+          function Invoke-CheckedProcess($file, $opts) {
+            $p = Start-Process -FilePath $file -ArgumentList $opts -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "$file failed with $($p.ExitCode)" }
+          }
+          $app = "$env:LOCALAPPDATA\Programs\Aurum Remnants"
+          $settings = "$env:LOCALAPPDATA\AurumPoE2"
+          New-Item -ItemType Directory -Force $settings | Out-Null
+          'test' | Set-Content "$settings\remnants.json"
+          $shortcut = Join-Path ([Environment]::GetFolderPath('Programs')) 'Aurum Remnants.lnk'
+          foreach ($n in 1,2) {
+            Invoke-CheckedProcess 'out\Aurum-Remnants-Setup.exe' '/VERYSILENT /NORESTART'
+            foreach ($path in @('Aurum-Remnants.exe','installed.txt','panel.html','tessdata\eng.traineddata','WebView2Loader.dll','tesseract50.dll')) {
+              if (!(Test-Path "$app\$path")) { throw "Missing $path" }
+            }
+            if (!(Test-Path $shortcut)) { throw 'Missing shortcut' }
+            if ((Get-FileHash "$app\Aurum-Remnants.exe").Hash -ne (Get-FileHash 'out\app\Aurum-Remnants.exe').Hash) { throw 'Installed file mismatch' }
+            Invoke-CheckedProcess "$app\Aurum-Remnants.exe" '--test-updater'
+          }
+          Invoke-CheckedProcess "$app\unins000.exe" '/VERYSILENT /NORESTART'
+          if ((Test-Path "$app\Aurum-Remnants.exe") -or (Test-Path $shortcut)) { throw 'Uninstall failed' }
+          if ((Get-Content "$settings\remnants.json") -ne 'test') { throw 'Profile removed' }
+      - name: Attest installer, application and ZIP
+        id: attest
+        uses: actions/attest@v4
+        with:
+          create-storage-record: false
+          subject-path: |
+            out/Aurum-Remnants-Setup.exe
+            out/app/Aurum-Remnants.exe
+            out/Aurum-Remnants-Win11-x64.zip
+      - name: Verify provenance and publish stable release
         env:
           GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+          TAG: ${{ steps.build.outputs.tag }}
         run: |
-          gh release view "$env:GITHUB_REF_NAME" --json tagName
+          foreach ($file in @('out/Aurum-Remnants-Setup.exe','out/app/Aurum-Remnants.exe','out/Aurum-Remnants-Win11-x64.zip')) {
+            gh attestation verify $file --bundle "$env:BUNDLE" --repo "$env:GITHUB_REPOSITORY"
+            if ($LASTEXITCODE -ne 0) { throw "Unverified $file" }
+          }
+          gh release view "$env:TAG" --json tagName
           if ($LASTEXITCODE -eq 0) { exit 0 }
-          gh release create "$env:GITHUB_REF_NAME" --verify-tag --title "Aurum Remnants $env:GITHUB_REF_NAME" --notes-file CHANGELOG.md out/Aurum-Remnants-Win11-x64.zip out/Aurum-Remnants-Win11-x64.zip.sha256
+          gh release create "$env:TAG" --target "$env:GITHUB_SHA" --title "Aurum Remnants $env:TAG" --notes-file CHANGELOG.md out/Aurum-Remnants-Setup.exe out/Aurum-Remnants-Setup.exe.sha256 out/Aurum-Remnants-Win11-x64.zip out/Aurum-Remnants-Win11-x64.zip.sha256
