@@ -1,6 +1,6 @@
 AURUM REMNANTS • Windows 11 x64 • 1920 × 1080
 
-1. Zamknij poprzednią wersję Aurum również w zasobniku systemowym. Rozpakuj cały ZIP do nowego folderu. Uruchom Aurum-Remnants.exe bez uprawnień administratora. To niepodpisana wersja testowa. Nie wyłączaj zabezpieczeń Windows.
+1. Zamknij poprzednią wersję Aurum również w zasobniku. Uruchom Aurum-Remnants-Setup.exe i otwórz Aurum Remnants z menu Start. Jeśli korzystasz z ZIP, rozpakuj cały folder i uruchom Aurum-Remnants.exe. Pliki nie mają podpisu Authenticode. Windows może wyświetlić ostrzeżenie. Pozostaw włączone zabezpieczenia.
 2. Wybierz właściwą ligę. Przy pierwszym uruchomieniu poczekaj na pobranie danych, zwłaszcza run i Lineage Gems. Sprawdź kurs oraz stan kategorii. Włącz angielski interfejs PoE2 i okno bez ramek na głównym ekranie.
 3. Kliknij „Test nakładki”. Przykładowe ceny z napisem TEST powinny zniknąć po jednym kliknięciu. F8 przywraca panel, tak samo jak dwuklik na ikonie programu w zasobniku.
 4. W grze otwórz Runeshape Combinations. Odsuń kursor od nagród i wciśnij F4. Skrót wykonuje jeden lokalny odczyt lewego panelu. Po przewinięciu listy naciśnij go ponownie. Kliknięcie myszą w dowolnym miejscu chowa ceny i anuluje oczekujący wynik. Gra nadal otrzymuje kliknięcie. Nie trzeba używać innego klawisza.
@@ -12,7 +12,8 @@ Program sprawdza 24 kategorie publicznego API poe.ninja dla wybranej ligi przy u
 Panel cenowy nie zastępuje transakcji na giełdzie. Nazwy gemów Lineage, poziomy Uncut oraz odmiany run mają osobne ceny, jeżeli są dostępne w danej lidze.
 
 AKTUALIZACJE
-Wersja z GitHub Releases otrzymuje automatycznie adres repozytorium z pliku github.txt. W paczce lokalnej po publikacji wpisz w „Aktualizacje z GitHuba” pełny adres zaufanego repozytorium, np. https://github.com/TWOJ_LOGIN/Aurum-Remnants. Kliknij „Sprawdź aktualizacje”. Jeśli dostępna jest nowsza wersja, wybierz „Pobierz paczkę” i potwierdź właściciela. Aplikacja sprawdzi SHA-256 i otworzy nowy folder. Zamknij starszą wersję i uruchom nowy plik EXE. Nie ma automatycznego uruchamiania pobranego kodu.
+Po instalacji program sprawdza stabilne wydania Flanred/Aurum-Remnants przy starcie oraz co 6 godzin. Nowszy instalator pobiera w tle. Sprawdza źródło i SHA-256 z API GitHuba. Po zamknięciu Aurum krzyżykiem lub poleceniem „Zakończ” w zasobniku uruchamia instalację. Otwórz ponownie program z menu Start po zakończeniu. F8 tylko ukrywa panel. Automat możesz wyłączyć w sekcji „Aktualizacje z GitHuba”. Wersja przenośna sprawdza aktualizacje na żądanie.
+Odinstalowanie w Ustawieniach Windows → Aplikacje → Zainstalowane aplikacje. Profil pozostaje na komputerze.
 Ustawienia i cache cen są przechowywane oddzielnie od 0.1 w %LOCALAPPDATA%\AurumPoE2\remnants.json. Program nie wysyła zrzutów ekranu, nie loguje kliknięć i nie wymaga hasła do gry. Sprawdzanie wersji korzysta z publicznego API GitHuba.
 
 W razie problemów sprawdź komplet plików, Microsoft Edge WebView2 Runtime oraz Visual C++ Redistributable x64.

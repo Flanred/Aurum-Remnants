@@ -7,7 +7,7 @@ out=src/'out'
 stage=out/'app'
 version=re.search(r'VersionString="(\d+\.\d+\.\d+)"',Path('Source/Update.cs').read_text(encoding='utf-8'))[1]
 ref=os.environ.get('GITHUB_REF','')
-if ref and ref!='refs/tags/v'+version:
+if ref and ref not in ('refs/tags/v'+version,'refs/heads/main'):
     raise SystemExit('Expected tag v'+version)
 def download(key,url,expected):
     cached=out/key
@@ -51,3 +51,9 @@ if __name__=='__main__':
     subprocess.run(['dotnet','build',str(stage/'Source/Aurum.csproj'),'-c','Release','-p:Version='+version],check=True)
     shutil.copy2(stage/'Source/bin/Release/net48/Aurum-Remnants.exe',stage)
     package()
+    compiler=shutil.which("iscc") or str(Path(os.environ["ProgramFiles(x86)"])/"Inno Setup 6"/"ISCC.exe")
+    subprocess.run([compiler,"/Qp","/DMyVersion="+version,"setup.iss"],check=True)
+    setup=out/"Aurum-Remnants-Setup.exe"
+    Path(str(setup)+".sha256").write_text(hashlib.sha256(setup.read_bytes()).hexdigest()+"  "+setup.name+"\n")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as f:print("tag=v"+version,file=f)

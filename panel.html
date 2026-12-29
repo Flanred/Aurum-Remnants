@@ -11,13 +11,17 @@ body{margin:0 auto;max-width:980px;background:radial-gradient(ellipse at 90% 0,#
 <div id="correct" class="box hidden"><h3>Korekta odczytu</h3><div class="row gap"><input class="grow" id="exact" list="catalog" placeholder="Nazwa nagrody"><input type="number" id="amount" min="1" style="width:75px"><button onclick="correct()">Zastosuj</button><button onclick="closeEdit()">Anuluj</button></div><small>Korekta dotyczy ostatniego skanu w panelu.</small></div>
 <details id="settings"><summary>Ustawienia nakładki</summary><div class="grid settings"><label>Skanuj Remnant<select id="scanKey"></select></label><label>Panel<select id="panelKey"></select></label><label>Widoczność<select id="secs"><option value="0">Do kliknięcia</option><option value="5">Klik lub 5 s</option><option value="15">Klik lub 15 s</option><option value="30">Klik lub 30 s</option></select></label><label>Wyróżnienie<input type="color" id="best"></label><label>Pozostałe ceny<input type="color" id="other"></label><label>Rozmiar pisma w px<input type="number" id="font"></label><label>Przesunięcie cen w px<input type="number" id="shift"></label><label>Przesunięcie skanu X<input type="number" id="dx"></label><label>Przesunięcie skanu Y<input type="number" id="dy"></label><label>Alarm od wartości w div<input type="number" id="threshold" min="0" step="any"></label><label><input type="checkbox" id="sound"> Dźwięk nagrody</label><button class="gold" onclick="configure()">Zapisz</button></div></details>
 <details><summary>Korekta cen i brakujące wyceny</summary><p>Własna cena za 1 sztukę w Divine ma pierwszeństwo do usunięcia. Kurs chaosów wpisz jako liczbę chaosów za 1 Divine.</p><div class="row gap"><input class="grow" id="custom" list="catalog" placeholder="Nazwa z gry"><input id="price" style="width:104px" placeholder="div / szt."><button onclick="manual()">Zapisz</button></div><div class="row gap"><input id="chaos" placeholder="Chaos za 1 Divine"><button onclick="manual(true)">Ustaw kurs</button></div><div id="manualList"></div></details>
-<details><summary>Aktualizacje z GitHuba</summary><div class="row"><input class="grow" id="repo" placeholder="właściciel/Aurum-Remnants"><button id="check" onclick="update(false)">Sprawdź aktualizacje</button></div><div class="row gap"><span id="upInfo" class="muted"></span><button class="hidden gold" id="download" onclick="update(true)">Pobierz paczkę</button></div><p>Wpisz tylko zaufane repozytorium. Nowe wersje trafiają do oddzielnych folderów. Ustawienia są wspólne.</p></details>
+<details><summary>Aktualizacje z GitHuba</summary>
+<div class="row"><label class="grow"><input type="checkbox" id="autoUpdate" onchange="setAuto()"> Aktualizuj przy zamknięciu programu</label><button id="check" onclick="update(false)">Sprawdź teraz</button></div>
+<div class="row gap"><span id="upInfo" class="muted" role="status"></span><button class="hidden gold" id="download" onclick="update(true)">Zamknij i zainstaluj</button></div>
+<p id="updateHelp">Flanred/Aurum-Remnants · Przy starcie i co 6 godzin. Pobranie w tle, kontrola SHA-256, instalacja po zamknięciu. F8 tylko ukrywa panel.</p></details>
+
 <footer>This product isn't affiliated with or endorsed by Grinding Gear Games in any way. &nbsp; • &nbsp; Ceny orientacyjne z poe.ninja</footer><datalist id="catalog"></datalist><div id="msg"></div>
 <script>
 
 'use strict'
 const host=window.chrome?.webview,send=(op,data={})=>host?.postMessage({op,...data}),$=id=>document.getElementById(id),val=id=>$(id).value.trim(),num=id=>Number(val(id).replace(',','.')),esc=s=>String(s??'').replace(/[<>"'&]/g,z=>'&#'+z.charCodeAt(0)+';'),fmt=n=>Number.isFinite(n)?n.toLocaleString('pl-PL',{maximumFractionDigits:n>=1?2:5}):'—',time=n=>new Date(n).toLocaleTimeString('pl-PL'),U={c:'Chaos Orb',div:'Divine Orb',ex:'Exalted Orb'}
-let S={league:'Conquerors of Wraeclast',scanKey:4,panelKey:8,mode:'total',unit:'c',secs:0,best:'#f3ca84',other:'#c5eadc',dx:0,dy:0,shift:0,font:16,threshold:1,sound:false,profiles:{},repo:''}
+let S={league:'Conquerors of Wraeclast',scanKey:4,panelKey:8,mode:'total',unit:'c',secs:0,best:'#f3ca84',other:'#c5eadc',dx:0,dy:0,shift:0,font:16,threshold:1,sound:false,profiles:{},autoUpdate:true}
 let P,rows=[],dict=new Map(),prices=new Map(),cached=0,edit=-1,parsed=[],demo=false,loading=false,done=new Set(),lastCheck=0,warning='',toastId,started=0,oldest=0
 function toast(m){$('msg').textContent=m;clearTimeout(toastId);toastId=setTimeout(()=>$('msg').textContent='',6000)}
 function save(){send('save',{json:JSON.stringify(S)})}
@@ -29,13 +33,17 @@ function leagueOptions(ids){$('league').innerHTML=Array.from(new Set([S.league,.
 function switchLeague(){S.league=val('league');profile();save();send('market',{league:S.league})}
 function init(v){
  try{Object.assign(S,JSON.parse(v.json))}catch{toast('Nie udało się odczytać profilu.')}
- if(v.repository)S.repo=v.repository
+ delete S.repo
  $('ver').textContent=v.version
  leagueOptions(['Conquerors of Wraeclast','HC Conquerors of Wraeclast','Standard','Hardcore','Early Access','HC Early Access'])
  for(let id of ['scanKey','panelKey'])$(id).innerHTML=Array.from({length:11},(_,i)=>`<option value="${i+1}">F${i+1}</option>`).join('')
  for(let k of Object.keys(S))if($(k))$(k).value=S[k]
  $('sound').checked=S.sound
+ $('autoUpdate').disabled=!v.installed
+ $('autoUpdate').checked=!!v.installed&&S.autoUpdate!==false
+ if(!v.installed)$('updateHelp').textContent='Wersja przenośna. Aby korzystać z automatycznych aktualizacji, pobierz instalator z GitHub Releases.'
  profile();bind();send('market',{league:S.league})
+ send('auto',{enabled:$('autoUpdate').checked})
 }
 function bind(){
  send('settings',{keys:[S.scanKey,S.panelKey],dx:S.dx,dy:S.dy})
@@ -162,11 +170,13 @@ function scan(z){
  let list=parsed.map((a,i)=>({text:(a.best?'★  ':'')+a.label+(S.mode=='per'&&a.n&&a.v?'  ·  '+unit(a.v/a.n)+'/R':''),color:a.best?S.best:S.other,y:z.y+rows[i].y}))
  send('badges',{gen:z.gen,x:z.x+S.shift,list,size:S.font,alert:S.sound&&parsed.some(a=>a.v>=S.threshold),ms:S.secs*1000})
 }
+function setAuto(){
+ S.autoUpdate=$('autoUpdate').checked
+ save();send('auto',{enabled:S.autoUpdate})
+}
 function update(download){
- let repo=val('repo').replace(/^https:\/\/github.com\//i,'').replace(/\/$/,'')
- if(!/^[a-z0-9][a-z0-9-]{0,38}\/Aurum-Remnants$/i.test(repo))return toast('Podaj adres repozytorium Aurum-Remnants.')
- S.repo=repo;save();$('check').disabled=true;$('upInfo').textContent=download?'Pobieranie…':'Sprawdzam…';$('download').classList.add('hidden')
- send('github',{repo,download})
+ $('check').disabled=true;$('upInfo').textContent=download?'Pobieranie…':'Sprawdzam…';$('download').classList.add('hidden')
+ send('github',{download})
 }
 function receive({key:k,value:v}){
  try{
@@ -182,11 +192,11 @@ function receive({key:k,value:v}){
   rebuild();save();status();results()
  }break
  case 'rows':scan(v);break
- case 'update':$('check').disabled=false;$('download').classList.toggle('hidden',!v.available);$('upInfo').textContent=v.text;break
+ case 'update':$('check').disabled=!!v.busy;$('download').classList.toggle('hidden',!v.available);$('upInfo').textContent=v.text;break
  }
  }catch(e){toast('Błąd danych • '+e.message)}
 }
 if(host){host.addEventListener('message',e=>receive(e.data));send('init')}
-else{init({json:'{}',version:'0.2.0'});$('tip').textContent='Uruchom Aurum-Remnants.exe, aby włączyć nakładkę.'}
+else{init({json:'{}',version:'0.3.0'});$('tip').textContent='Uruchom Aurum-Remnants.exe, aby włączyć nakładkę.'}
 </script></body></html>
 
