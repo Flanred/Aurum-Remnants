@@ -44,13 +44,15 @@ partial class App:Form{
  Rectangle screen; int dx,dy;
  bool busy,ready,fetching;int generation; Ocr engine;
  static HttpClient client=new HttpClient(new HttpClientHandler{AutomaticDecompression=DecompressionMethods.GZip|DecompressionMethods.Deflate}){Timeout=TimeSpan.FromSeconds(12),MaxResponseContentBufferSize=6000000};
- [STAThread]static void Main(){
+ [STAThread]static void Main(string[] args){
+  if(args.Length==1&&args[0]=="--test-updater"){Environment.ExitCode=UpdateTests();return;}
   Environment.SetEnvironmentVariable("OMP_THREAD_LIMIT","1",EnvironmentVariableTarget.Process);
   SetProcessDpiAwarenessContext((IntPtr)(-4));Application.EnableVisualStyles();
   using(var mutex=new System.Threading.Mutex(true,"Local\\AurumPoE2_v1",out var first)){
    if(!first){MessageBox.Show("Aurum jest już uruchomiony. Użyj klawisza panelu (domyślnie F8).");return;}
-   try{Directory.CreateDirectory(home);Application.Run(new App());}catch(Exception e){MessageBox.Show(e.Message,"Aurum");}
+   try{Directory.CreateDirectory(home);CleanDownloads();Application.Run(new App());}catch(Exception e){MessageBox.Show(e.Message,"Aurum");}
   }
+  ApplyPending();
  }
  public App(){
   var id=File.Exists(root+"github.txt")?File.ReadAllText(root+"github.txt").Trim():"";
@@ -66,8 +68,9 @@ partial class App:Form{
   tray.ContextMenuStrip.Items.Add("Zakończ",null,(s,e)=>Close());
   FormClosed+=(s,e)=>{tray.Visible=false;tray.Dispose();if(!busy)engine?.Dispose();};
   timer.Tick+=(s,e)=>CancelScan();
+  updateTimer.Tick+=async(s,e)=>await Updater(true,true);
   refresh.Tick+=async(s,e)=>await Market(league);
-  FormClosing+=(s,e)=>{closing=true;refresh.Stop();CancelScan();for(int i=1;i<=2;i++)UnregisterHotKey(Handle,i);};
+  FormClosing+=(s,e)=>{closing=true;updateTimer.Stop();refresh.Stop();CancelScan();for(int i=1;i<=2;i++)UnregisterHotKey(Handle,i);};
   Shown+=async(s,e)=>{
    try{
     int dark=1;DwmSetWindowAttribute(Handle,20,ref dark,4);
@@ -162,8 +165,7 @@ partial class App:Form{
    case "init":
     string json=File.Exists(state)?File.ReadAllText(state):"{}";
     ready=true;
-    string repository=File.Exists(root+"github.txt")?File.ReadAllText(root+"github.txt").Trim():"";
-    Send("init",new{json,repository,version=VersionString});break;
+    Send("init",new{json,installed,version=VersionString});break;
    case "save":
     File.WriteAllText(state+".tmp",(string)d["json"]);
     if(File.Exists(state))File.Replace(state+".tmp",state,state+".bak");else File.Move(state+".tmp",state);break;
@@ -171,7 +173,8 @@ partial class App:Form{
     dx=(int)d["dx"];dy=(int)d["dy"];KeysSet(js.ConvertToType<int[]>(d["keys"]));break;
    case "hide":Hide();break;
    case "clear":CancelScan();break;
-   case "github":await Updater((string)d["repo"],(bool)d["download"]);break;
+   case "auto":ConfigureUpdates((bool)d["enabled"]);break;
+   case "github":await Updater((bool)d["download"]);break;
    case "test":{
     CancelScan();Hide();Listen(true);
     int[] y={207,287,334,382};int[] v={2500,750,500,250};
