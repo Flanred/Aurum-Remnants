@@ -12,7 +12,7 @@ using System.Diagnostics;
 using System.Web.Script.Serialization;
 
 partial class App {
- const string VersionString="0.3.0";
+ const string VersionString="0.4.0";
  const string Repo="Flanred/Aurum-Remnants";
  const string SetupName="Aurum-Remnants-Setup.exe";
  const string Releases="https://github.com/"+Repo+"/releases/download/";

@@ -40,10 +40,41 @@ partial class App {
    }
   }
  }
+ // One conditional request for all leagues. No screen data or search terms.
+ const string gemUrl="https://oracle.pushka.biz/api/v1/gem-prices";
+ DateTime nextGems;
+ string gemTag;
+ async Task RefreshGems(){
+  if(closing||DateTime.UtcNow<nextGems)return;
+  nextGems=DateTime.UtcNow.AddMinutes(30);
+  try{
+   using(var req=new HttpRequestMessage(HttpMethod.Get,gemUrl)){
+    if(gemTag!=null)req.Headers.TryAddWithoutValidation("If-None-Match",gemTag);
+    using(var resp=await client.SendAsync(req)){
+     if(resp.StatusCode==HttpStatusCode.NotModified){
+      nextGems=DateTime.UtcNow.AddHours(6);return;
+     }
+     if(!resp.IsSuccessStatusCode){
+      var retry=resp.Headers.RetryAfter;
+      var wait=retry?.Date?.UtcDateTime??DateTime.UtcNow.Add(retry?.Delta??TimeSpan.Zero);
+      if(wait>nextGems)nextGems=wait;
+      throw new HttpRequestException();
+     }
+     var raw=await resp.Content.ReadAsStringAsync();
+     if(closing)return;
+     if(raw.Length>250000||!raw.TrimStart().StartsWith("{"))throw new FormatException();
+     Send("gemPrices",raw);
+     gemTag=resp.Headers.ETag?.ToString();
+     nextGems=DateTime.UtcNow.AddHours(6);
+    }
+   }
+  }catch{if(!closing)Send("gemUnavailable",true);}
+ }
  async Task Market(string requested){
   if(fetching||closing)return;
   if(requested!=league)return;
   fetching=true;
+  _=RefreshGems();
   int ok=0;
   Send("start",requested);
   try{

@@ -49,14 +49,28 @@ public class Ocr:IDisposable {
   double s=w/466.0;
   Func<double,int> px=v=>(int)Math.Round(v*s);
   int left=px(43),right=px(432);
+  // Exclude the vertical scroll track from the text crop on long lists.
+  int edge=right;
+  for(int x=px(417);x<right;x++){
+   int dark=0;
+   for(int z=px(132);z<h;z++)if(a[z*w+x]<102)dark++;
+   if(dark>(h-px(132))*.75){edge=x-px(4);break;}
+  }
+  right=edge;
   var rows=new List<object>(); int start=-1;
-  for(int y=px(118);y<h;y++){
-   int sum=0; for(int x=left;x<right;x++)sum+=a[y*w+x];
-   if(sum/(right-left)>114 && y<h-1){ if(start<0)start=y;continue; }
-   int top=start;start=-1;
-   if(top<0||y-top<px(26)||y-top>px(68))continue;
+  int gap=0;
+  // A thin line between the symbols and name belongs to the same reward.
+  for(int scan=px(94);scan<h;scan++){
+   int sum=0; for(int x=left;x<right;x++)sum+=a[scan*w+x];
+   if(sum/(right-left)>114 && scan<h-1){ if(start<0)start=scan;gap=0;continue; }
+   if(start<0)continue;
+   if(++gap<=px(2)&&scan<h-1)continue;
+   int y=scan-gap+1,top=start;start=-1;gap=0;
+   // The last row may be clipped by the bottom of the scroll area.
+   bool clipped=y-top<px(26);
+   if(y-top<px(23)||y-top>px(68)||clipped&&rows.Count==0)continue;
    bool wrap=y-top>px(45);
-   int mid=y-px(15),ly=mid-px(10),hy=mid+px(10);
+   int mid=clipped?top+px(16):y-px(15),ly=mid-px(10),hy=Math.Min(y-1,mid+px(10));
    int first=right,last=0;
    for(int x=right-1;x>=(wrap?left:px(111));x--){
     bool dark=false;for(int z=ly;z<=hy;z++)if(a[z*w+x]<92){dark=true;break;}
@@ -64,19 +78,21 @@ public class Ocr:IDisposable {
     if((last==0?right:first)-x>px(10))break;
    }
    if(last-first<px(12))continue;
+   // Ignore partial lines and icons that do not extend to the label column.
+   if(last<right-px(17))continue;
    int n=0;
    for(int i=0;i<11;i++){
-    int x0=px(45+i*32.5),x1=x0+px(23);if(!wrap&&x1>first)break;
+    int x0=px((edge<px(432)?34:45)+i*32.5),x1=x0+px(23);if(!wrap&&x1>first)break;
     int hits=0;
-    for(int z=top+px(4);z<top+px(25);z++)for(int x=x0;x<x1;x++)if(a[z*w+x]<108)hits++;
+    for(int z=top+px(4);z<Math.Min(top+px(25),y-px(3));z++)for(int x=x0;x<x1;x++)if(a[z*w+x]<108)hits++;
     if(hits<12*s*s)break;n++;
    }
-   string raw=Text(a,w,h,first-px(3),ly,last+px(4),hy,107);
+   string raw=Text(a,w,h,first-px(3),ly,Math.Min(right+1,last+px(4)),hy,107);
    int score=conf;
-   string alt=Text(a,w,h,first-px(3),ly,last+px(4),hy,127);
+   string alt=Text(a,w,h,first-px(3),ly,Math.Min(right+1,last+px(4)),hy,127);
    int altScore=conf;
    string third="";
-   if(raw!=alt||score<65||altScore<65)third=Text(a,w,h,first-px(3),ly,last+px(4),hy,91);
+   if(raw!=alt||score<65||altScore<65)third=Text(a,w,h,first-px(3),ly,Math.Min(right+1,last+px(4)),hy,91);
    if(raw.Length+alt.Length+third.Length==0)continue;
    rows.Add(new {raw,alt,score,altScore,third,thirdScore=conf,n,y=mid});
 #if CHECK
