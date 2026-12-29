@@ -12,7 +12,13 @@ Instalator działa na koncie bieżącego użytkownika. Program można usunąć w
 - **Kliknięcie** chowa ceny i anuluje oczekujący wynik.
 - **F8** otwiera ustawienia, korekty i aktualizacje.
 
-Ceny sprawdzane są co 5 minut z uwzględnieniem pamięci podręcznej API. Częstotliwość zmian wycen zależy od poe.ninja. Aplikacja nie wysyła obrazów ani poleceń do gry. Weryfikuj nazwy i ilości, szczególnie przy znaku ≈ lub ?. Zobacz [instrukcję](START.txt) i [historię zmian](CHANGELOG.md).
+Ceny z poe.ninja sprawdzane są co 5 minut z uwzględnieniem pamięci podręcznej API. Częstotliwość zmian wycen zależy od poe.ninja. Aplikacja nie wysyła obrazów ani poleceń do gry. Weryfikuj nazwy i ilości, szczególnie przy znaku ≈ lub ?. Zobacz [instrukcję](START.txt) i [historię zmian](CHANGELOG.md).
+
+## Gemy z Remnantów
+
+[PoE2 Oracle](https://github.com/mttzzz/poe2-oracle) publikuje dzienne zestawienie cen ofertowych gemów Kalguur. Aurum pobiera wspólne zestawienie przy starcie i sprawdza jego aktualność co 6 godzin. Wysyła standardowe żądanie HTTPS do oracle.pushka.biz bez nazw rozpoznanych na ekranie, danych gracza ani nazwy ligi. Zapisuje dane lokalnie, oznacza dane starsze niż 48 godzin i odrzuca starsze niż tydzień. Obsługa zależy od ligi. Przy wydaniu 0.4.0 dostępne były Conquerors of Wraeclast i HC Conquerors of Wraeclast.
+
+Skill Level 20, Skill bez poziomu i Support są rozróżniane. Przeliczenie używa kursów poe.ninja. Gdy kursu brakuje, zobaczysz kwotę w walucie oferty, poza rankingiem. Gdy nie ma ofert, zobaczysz odpowiedni komunikat. Aby ustawić własną cenę, użyj pełnej nazwy z panelu, np. Skill Level 20: Repulsion. Po zmianie cen wykonaj nowy skan F4. Przy Verisium Pile wyświetlana jest cena jednej sztuki Verisium, bo opis nie określa liczby sztuk.
 
 ## Aktualizacje i weryfikacja
 

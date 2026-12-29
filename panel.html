@@ -4,8 +4,8 @@
 body{margin:0 auto;max-width:980px;background:radial-gradient(ellipse at 90% 0,#30281e 0,transparent 52%),#101012;color:#f8f2e7;font:14px/1.5 "Segoe UI",sans-serif;min-height:100vh;padding:20px 25px}button,input,select{background:#1b1b1d;border:1px solid #49433b;border-radius:6px;color:inherit;font:inherit;min-width:0;padding:8px 11px}button,select,summary{cursor:pointer}button{background:#28241e;color:var(--g);font-weight:600}button:hover,select:hover{border-color:var(--g)}button:disabled{opacity:.55}button.gold{background:linear-gradient(110deg,#f6d79e,#dbad63);color:#251c10;border-color:#ffc978}.spread,.row,header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread,header{justify-content:space-between}#brand{font:22px Georgia;color:var(--g);letter-spacing:4px}small,.muted,label,p{color:var(--mut);font-size:12px}p{margin:6px 0}.box,.entry,details{margin-top:14px;padding:15px 17px;border-radius:9px;border:1px solid var(--line);background:linear-gradient(120deg,#201f20,#19191b)}h1{font:normal 28px Georgia;margin:0}h3{margin:0;font:600 11px 'Segoe UI',sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--g)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.grid>*{min-width:0}.stats b{font-size:18px;font-weight:600;display:block}.stats>div{border-left:2px solid #695536;padding-left:13px}.stats>div:first-child{border-color:var(--g)}.divider{border-bottom:1px solid var(--line);margin:14px 0}label input,label select{display:block;color:white;width:100%;margin-top:4px;font-size:14px}input[type=color]{height:39px;padding:3px}input[type=checkbox]{display:inline;width:auto}summary{font-weight:600;color:#e5c992}.entry{display:flex;align-items:center;gap:12px;margin-top:8px;padding:11px 15px}.entry.top{border-color:#957240;background:linear-gradient(110deg,#382c1b,#211e19)}.entry b{font-size:15px}.entry strong{font-size:18px;font-weight:600;text-align:right}.entry.top strong,.accent{color:var(--g)}.entry .grow{overflow-wrap:anywhere}.grow{flex:1;min-width:0}.sm{font-size:12px;padding:6px 9px}kbd,.tag{font:600 12px Consolas,monospace;margin:0 4px;color:var(--g);padding:4px 7px;border-radius:4px;border:1px solid #5b4b33;background:#282219}.tag{display:inline-block;font:12px 'Segoe UI',sans-serif}.green{color:#97d8b7}.topline{margin:20px 0 10px}.hidden{display:none!important}.gap{margin-top:12px}#msg{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);padding:11px 16px;border:1px solid #957240;border-radius:7px;background:#282219;color:var(--g);max-width:90%;z-index:5}#msg:empty{display:none}.entry svg{flex-shrink:0}#league{max-width:255px}.blank{text-align:center;border:1px dashed #474033;border-radius:8px;padding:23px 10px;margin-top:12px}#log{text-align:right}#manualList{max-height:160px;overflow:auto}#manualList>div{margin-top:6px}.tn{font-variant-numeric:tabular-nums}footer{margin-top:15px;color:#938f85;font-size:11px}details[open] summary{margin-bottom:14px}
 @media(max-width:650px){body{padding:14px}.grid.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.stats b{font-size:14px}.stats>div{padding-left:6px}.entry{padding:10px;gap:6px}.entry strong,.entry b{font-size:14px}.entry svg{display:none}.entry small{font-size:11px}#log{text-align:left}.box{padding:12px}}
 </style>
-<body><header><div class="row"><svg width="35" height="42" viewBox="0 0 40 48" fill="none" stroke="#e9c07a" stroke-width="1.5"><path d="M20 2 38 24 20 46 2 24Z M20 9 31 32 20 25 9 32Z M2 24h11m14 0h11M20 25v21"/><path fill="#f3d9a1" d="m20 13 3 8-3 3-3-3Z"/></svg><div><div id="brand">AURUM</div><small>REMNANTS &nbsp; / &nbsp; <span id="ver">0.2.0</span></small></div></div><div class="row"><select id="league" onchange="switchLeague()" title="Liga"></select><button id="test" onclick="send('test')">Test nakładki</button><button id="hide" class="gold" onclick="send('hide')">Ukryj</button></div></header>
-<div class="box"><div class="spread"><div><h3>poe.ninja &nbsp; / &nbsp; co 5 minut</h3><div id="rate" class="accent tn"></div></div><div id="log" class="muted"></div></div><div class="grid stats tn" id="stats"></div><div class="spread"><small id="status"></small><small id="fresh"></small></div></div>
+<body><header><div class="row"><svg width="35" height="42" viewBox="0 0 40 48" fill="none" stroke="#e9c07a" stroke-width="1.5"><path d="M20 2 38 24 20 46 2 24Z M20 9 31 32 20 25 9 32Z M2 24h11m14 0h11M20 25v21"/><path fill="#f3d9a1" d="m20 13 3 8-3 3-3-3Z"/></svg><div><div id="brand">AURUM</div><small>REMNANTS &nbsp; / &nbsp; <span id="ver">0.4.0</span></small></div></div><div class="row"><select id="league" onchange="switchLeague()" title="Liga"></select><button id="test" onclick="send('test')">Test nakładki</button><button id="hide" class="gold" onclick="send('hide')">Ukryj</button></div></header>
+<div class="box"><div class="spread"><div><h3>poe.ninja &nbsp; / &nbsp; co 5 minut</h3><div id="rate" class="accent tn"></div></div><div id="log" class="muted"></div></div><div class="grid stats tn" id="stats"></div><div class="spread"><small id="status"></small><small id="fresh"></small></div><div class="spread gap"><small id="gemStatus" class="accent" role="status"></small></div></div>
 <div class="spread topline"><h1>Wycena Remnantu</h1><div class="row"><select id="mode" onchange="controls()"><option value="total">Najwyższa wartość</option><option value="per">Wartość na runę</option></select><select id="unit" onchange="controls()"><option value="c">Chaos</option><option value="div">Divine</option><option value="ex">Exalted</option></select></div></div>
 <div class="muted" id="tip"></div><div id="results"></div>
 <div id="correct" class="box hidden"><h3>Korekta odczytu</h3><div class="row gap"><input class="grow" id="exact" list="catalog" placeholder="Nazwa nagrody"><input type="number" id="amount" min="1" style="width:75px"><button onclick="correct()">Zastosuj</button><button onclick="closeEdit()">Anuluj</button></div><small>Korekta dotyczy ostatniego skanu w panelu.</small></div>
@@ -16,7 +16,7 @@ body{margin:0 auto;max-width:980px;background:radial-gradient(ellipse at 90% 0,#
 <div class="row gap"><span id="upInfo" class="muted" role="status"></span><button class="hidden gold" id="download" onclick="update(true)">Zamknij i zainstaluj</button></div>
 <p id="updateHelp">Flanred/Aurum-Remnants · Przy starcie i co 6 godzin. Pobranie w tle, kontrola SHA-256, instalacja po zamknięciu. F8 tylko ukrywa panel.</p></details>
 
-<footer>This product isn't affiliated with or endorsed by Grinding Gear Games in any way. &nbsp; • &nbsp; Ceny orientacyjne z poe.ninja</footer><datalist id="catalog"></datalist><div id="msg"></div>
+<footer>This product isn't affiliated with or endorsed by Grinding Gear Games in any way. &nbsp; • &nbsp; Ceny orientacyjne z poe.ninja i PoE2 Oracle</footer><datalist id="catalog"></datalist><div id="msg"></div>
 <script>
 
 'use strict'
@@ -70,8 +70,49 @@ function feed(v){
   list.push([n,value,row.itemId||''])
  }
  if(v.type==='Currency')for(let [id,n] of [['chaos',U.c],['exalted',U.ex]])if(r[id]>0&&!list.some(a=>a[0]==n))list.push([n,1/(r[id]*ref),''])
- if(list.length){P.cats[v.type]={t:Date.now(),list};done.add(v.type);cached=0}
+ if(list.length){P.cats[v.type]={t:Date.now(),list};done.add(v.type);cached=0;if(v.type==='Currency'){rebuild();results()}}
  status()
+}
+// Skill Level 20 is a named Kalguuran gem. Never use an Uncut price for it.
+const supports=new Set(['Concussive Runes','Fist Of Kalguur','Healing Runes','Runeforged Blades','Runic Extraction','Runic Infusion','Scouring Flame'].map(canon))
+const currencies={divine:'Divine Orb',chaos:'Chaos Orb',exalted:'Exalted Orb',regal:'Regal Orb',transmute:'Orb of Transmutation',aug:'Orb of Augmentation',alchemy:'Orb of Alchemy',vaal:'Vaal Orb',annul:'Orb of Annulment',chance:'Orb of Chance'}
+let offlineGems=false
+function acceptGems(raw){
+ const data=JSON.parse(raw)
+ if(!Number.isSafeInteger(data.gathered)||data.gathered*1000>Date.now()+3600000||!data.leagues||typeof data.leagues!=='object'||Array.isArray(data.leagues))throw Error('Oracle')
+ if(!Object.values(data.leagues).every(list=>Array.isArray(list)&&list.length<=1000))throw Error('Oracle')
+ if(!S.oracle||data.gathered>=S.oracle.gathered)S.oracle=data
+ offlineGems=false;rebuild();results();save()
+}
+function buildGems(){
+ const info=$('gemStatus'), data=S.oracle
+ info.textContent='Gemy Kalguur · '+(offlineGems?'brak połączenia z PoE2 Oracle':'pobieranie ofert…')
+ if(!data)return
+ const when=data.gathered*1000,age=Date.now()-when
+ if(!Number.isFinite(age)||age>7*86400000||age< -3600000){info.textContent='Gemy Kalguur · dane wygasły';return}
+ const list=data.leagues[S.league]
+ if(!Array.isArray(list)||!list.length){info.textContent='Gemy Kalguur · brak danych Oracle dla tej ligi';return}
+ let offered=0
+ for(const row of list){
+  if(typeof row?.name!=='string'||!/^[A-Za-z][A-Za-z’' -]{1,70}$/.test(row.name)||!Number.isInteger(row.level)||row.level<0||row.level>40)continue
+  const support=supports.has(canon(row.name))
+  if(support&&row.level!==0)continue
+  const n=(support?'Support: ':row.level?'Skill Level '+row.level+': ':'Skill: ')+row.name
+  const id=canon(n),a=row.price
+  if(prices.get(id)?.manual)continue
+  let v=NaN,native='',listed=0
+  if(row.listed>0&&Number.isFinite(a?.amount)&&a.amount>0&&Object.hasOwn(currencies,a.currency)){
+   listed=Number(row.listed)
+   const currency=currencies[a.currency]
+   v=a.amount*rate(currency)
+   native=fmt(a.amount)+' '+currency
+   offered++
+  }
+  dict.set(id,n)
+  prices.set(id,{n,min:v,max:v,gem:true,listed,native,old:age>2*86400000})
+ }
+ const date=new Date(when).toLocaleString('pl-PL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})
+ info.textContent='Gemy Kalguur · '+offered+' wycen · PoE2 Oracle · oferty z '+date+(offlineGems?' · offline':age>2*86400000?' · starsze dane':'')
 }
 function rebuild(){
  cached=Date.now();dict.clear();prices.clear();oldest=0
@@ -86,6 +127,7 @@ function rebuild(){
  }
  for(let [n,v] of Object.entries(P.manual))put(n,v,true)
  put(U.div,1,true)
+ buildGems()
  for(let n of Object.values(U))dict.set(canon(n),n)
  $('catalog').innerHTML=Array.from(dict.values()).sort().map(n=>'<option value="'+esc(n)+'"></option>').join('')
  $('manualList').innerHTML=Object.entries(P.manual).map(([n,v],i)=>`<div class="spread"><span>${esc(n)} • ${fmt(v)} div</span><button class="sm" onclick="removePrice(${i})">Usuń</button></div>`).join('')
@@ -126,14 +168,18 @@ function parse(raw){
  text=text.replace(/^(?:Lineage|Lingering)(?:\s+Support)?\s+Gem\s*[:–-]?\s+/i,'').replace(/\s+\(?(?:Lineage|Lingering)(?:\s+Support)?\s+Gem\)?$/i,'').replace(/^(?:Rune|Lineage Support)\s*:\s*/i,'')
  let lv=text.replace(/^(?:Level|Lvl?\.?)\s*(\d+)\s+Uncut\s+(Skill|Support|Spirit)\s+Gem$/i,"Uncut $2 Gem (Level $1)").match(/^Uncut\s+(Skill|Support|Spirit)\s+Gem\s*\(?(?:Level|Lvl?\.?)?\s*(\d{1,2})\)?$/i)
  if(lv)text='Uncut '+lv[1]+' Gem (Level '+lv[2]+')'
+ text=text.replace(/^Ski[lI1]{2}\s*(?:Leve[lI1]|Lv\.?)\s*(\d{1,2})\s*[:\-]?\s*/i,'Skill Level $1: ').replace(/^Ski[lI1]{2}\s*[:\-]/i,'Skill:')
  let id=canon(text)
- if(!q||!id||/^(random|unique$|lineagegem$|lineagesupportgem$|lingeringgem$|uncut\w+gem$|skilllevel)/.test(id))return null
+ if(!q||!id||/^(random|unique$|lineagegem$|lineagesupportgem$|lingeringgem$|uncut\w+gem$)/.test(id))return null
  if(prices.has(id))return {id,q,exact:true}
  if(id.endsWith('support')&&prices.has(id.slice(0,-7)))return {id:id.slice(0,-7),q,exact:true}
  if(id.length<7||/^\d/.test(id))return null
  let limit=id.length<13?1:id.length<25?2:3,best=limit+1,next=99,found=''
  const digits=s=>s.replace(/\D/g,''),tier=s=>s.match(/^(lesser|greater|perfect|ancient|warding|greater|grand|superior)/)?.[0]||''
+ const family=k=>k.match(/^(skilllevel|skill|support)/)?.[0]||''
+ const kind=family(id)
  for(let k of prices.keys()){
+  if(family(k)!==kind)continue
   if(Math.abs(k.length-id.length)>limit||digits(k)!=digits(id))continue
   if(tier(k)!=tier(id)&&(!tier(k)||!tier(id)))continue
   let d=distance(k,id,limit)
@@ -144,10 +190,25 @@ function parse(raw){
 function resolve(r){
  let tries=[[r.raw,r.score],[r.alt,r.altScore],[r.third,r.thirdScore]].filter(a=>a[0]).map(([s,c])=>({...parse(s),score:c||0})).filter(a=>a.id)
  let a=tries[0],none={name:r.raw||r.alt||r.third||'Brak odczytu',q:1,n:r.n,v:NaN,label:'?',reason:'Sprawdź nazwę lub cenę'}
+ const seen=none.name
+ if(!a&&/^(\d+\s*x\s*)?(Skill|Support)\b/i.test(seen)){
+  none.label=loading&&!S.oracle?'Ładowanie…':'Brak wyceny'
+  none.reason='Sprawdź poziom, ligę lub wpisz własną cenę'
+ }
+ if(!a&&canon(seen)==='verisiumpile'){
+  const each=rate('Verisium')
+  none.name='Verisium Pile';none.reason='Ilość nieznana. Poza rankingiem'
+  none.label=each>0?unit(each)+' / szt.':'Brak ilości'
+ }
  if(!a||tries.some(b=>a.id!==b.id||a.q!==b.q))return none
  if(!r.fixed&&(tries.length<2||Math.max(...tries.map(t=>t.score))<40))return none
  let item=prices.get(a.id),v=item.min*a.q,different=item.min!=item.max
  let approx=!tries.some(t=>t.exact)
+ if(item.gem){
+  const value=Number.isFinite(v)?unit(v):item.native||'Brak ofert'
+  const note=item.listed?'Oracle · ofert '+item.listed+(item.old?' · starsze dane':''):'Brak ofert dla tej wersji'
+  return {name:item.n,q:a.q,n:r.n,v,label:(approx?'≈ ':'')+value,reason:note}
+ }
  return {name:item.n,q:a.q,n:r.n,v:different?NaN:v,label:different?unit(v)+' – '+unit(item.max*a.q):(approx?'≈ ':'')+unit(v),reason:different?'Kilka wariantów':approx?'Przybliżony odczyt':item.manual&&item.n!=U.div?'Cena własna':''}
 }
 function results(){
@@ -156,7 +217,7 @@ function results(){
  for(let a of parsed)a.rank=S.mode=='total'?a.v:a.n?a.v/a.n:NaN
  let max=Math.max(0,...parsed.map(a=>a.rank||0))
  for(let a of parsed)a.best=a.rank===max&&max>0
- $('results').innerHTML=parsed.map((a,i)=>`<div class="entry ${a.best?'top':''}"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="#e4ba70" stroke-width="1.5"><path d="M10 1 19 11 10 21 1 11Z M10 1v20M1 11h18"/></svg><div class="grow"><b>${a.q>1?a.q+' × ':''}${esc(a.name)}</b>${a.best?' <span class="accent">★</span>':''}<br><small>${a.n||'?'} run ${a.n&&a.v?' · '+unit(a.v/a.n)+' / runę':''} ${a.reason?' · '+a.reason:''}</small></div><strong>${esc(a.label)}</strong><button class="sm" onclick="editRow(${i})">Popraw</button></div>`).join('')||'<div class="blank">Otwórz <b class="accent">Runeshape Combinations</b> w grze po angielsku.<p>Odsuń kursor od nagród i użyj klawisza skanu. Tutaj pojawi się ostatni odczyt.</p></div>'
+ $('results').innerHTML=parsed.map((a,i)=>`<div class="entry ${a.best?'top':''}"><svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="#e4ba70" stroke-width="1.5"><path d="M10 1 19 11 10 21 1 11Z M10 1v20M1 11h18"/></svg><div class="grow"><b>${a.q>1?a.q+' × ':''}${esc(a.name)}</b>${a.best?' <span class="accent">★</span>':''}<br><small>${a.n||'?'} run ${a.n&&a.v?' · '+unit(a.v/a.n)+' / runę':''} ${a.reason?' · '+esc(a.reason):''}</small></div><strong>${esc(a.label)}</strong><button class="sm" onclick="editRow(${i})">Popraw</button></div>`).join('')||'<div class="blank">Otwórz <b class="accent">Runeshape Combinations</b> w grze po angielsku.<p>Odsuń kursor od nagród i użyj klawisza skanu. Tutaj pojawi się ostatni odczyt.</p></div>'
 }
 function closeEdit(){edit=-1;$('correct').classList.add('hidden')}
 function editRow(i){edit=i;$('correct').classList.remove('hidden');$('exact').value=parsed[i].name;$('amount').value=parsed[i].q;$('exact').focus()}
@@ -186,6 +247,8 @@ function receive({key:k,value:v}){
  case 'start':loading=true;started=Date.now();done.clear();warning='';status();break
  case 'leagues':leagueOptions(JSON.parse(v).map(x=>x.id));break
  case 'feed':feed(v);break
+ case 'gemPrices':try{acceptGems(v)}catch{offlineGems=true;rebuild();results()}break
+ case 'gemUnavailable':offlineGems=true;rebuild();results();break
  case 'end':if(v.league===S.league){
   loading=false;lastCheck=Date.now();if(done.size)P.last=lastCheck
   warning=v.limit?'Limit API • ponowię po przerwie':!done.size?'Brak nowych cen. Sprawdź ligę i połączenie.':done.size<24?'Dostępne kategorie • '+done.size+'/24. Brakujące ceny mogą pochodzić z pamięci.':''
@@ -197,6 +260,6 @@ function receive({key:k,value:v}){
  }catch(e){toast('Błąd danych • '+e.message)}
 }
 if(host){host.addEventListener('message',e=>receive(e.data));send('init')}
-else{init({json:'{}',version:'0.3.0'});$('tip').textContent='Uruchom Aurum-Remnants.exe, aby włączyć nakładkę.'}
+else{init({json:'{}',version:'0.4.0'});$('tip').textContent='Uruchom Aurum-Remnants.exe, aby włączyć nakładkę.'}
 </script></body></html>
 

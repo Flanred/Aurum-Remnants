@@ -11,6 +11,12 @@ Program sprawdza 24 kategorie publicznego API poe.ninja dla wybranej ligi przy u
 ★ wyróżnia najwyższą rozpoznaną wartość ogółem lub na runę. Cena na ekranie dotyczy całego stosu. R oznacza przeliczenie na jedną runę. Warianty o różnych cenach otrzymują zakres, bez gwiazdki. ≈ oznacza poprawioną pisownię. ? oznacza brak nazwy, niejednoznaczny odczyt lub brak ceny. Przed wyborem sprawdź stos i nazwę. Ogólne nagrody losowe, np. losowy gem bez nazwy, nie mają jednej wyceny.
 Panel cenowy nie zastępuje transakcji na giełdzie. Nazwy gemów Lineage, poziomy Uncut oraz odmiany run mają osobne ceny, jeżeli są dostępne w danej lidze.
 
+Gemy z Remnantów
+
+PoE2 Oracle publikuje dzienne zestawienie cen ofertowych gemów Kalguur. Aurum pobiera wspólne zestawienie przy starcie i sprawdza jego aktualność co 6 godzin. Wysyła standardowe żądanie HTTPS do oracle.pushka.biz bez nazw rozpoznanych na ekranie, danych gracza ani nazwy ligi. Zapisuje dane lokalnie, oznacza dane starsze niż 48 godzin i odrzuca starsze niż tydzień. Obsługa zależy od ligi. Przy wydaniu 0.4.0 dostępne były Conquerors of Wraeclast i HC Conquerors of Wraeclast.
+
+Skill Level 20, Skill bez poziomu i Support są rozróżniane. Przeliczenie używa kursów poe.ninja. Gdy kursu brakuje, zobaczysz kwotę w walucie oferty, poza rankingiem. Gdy nie ma ofert, zobaczysz odpowiedni komunikat. Aby ustawić własną cenę, użyj pełnej nazwy z panelu, np. Skill Level 20: Repulsion. Po zmianie cen wykonaj nowy skan F4. Przy Verisium Pile wyświetlana jest cena jednej sztuki Verisium, bo opis nie określa liczby sztuk.
+
 AKTUALIZACJE
 Po instalacji program sprawdza stabilne wydania Flanred/Aurum-Remnants przy starcie oraz co 6 godzin. Nowszy instalator pobiera w tle. Sprawdza źródło i SHA-256 z API GitHuba. Po zamknięciu Aurum krzyżykiem lub poleceniem „Zakończ” w zasobniku uruchamia instalację. Otwórz ponownie program z menu Start po zakończeniu. F8 tylko ukrywa panel. Automat możesz wyłączyć w sekcji „Aktualizacje z GitHuba”. Wersja przenośna sprawdza aktualizacje na żądanie.
 Odinstalowanie w Ustawieniach Windows → Aplikacje → Zainstalowane aplikacje. Profil pozostaje na komputerze.

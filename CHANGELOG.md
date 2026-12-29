@@ -1,5 +1,12 @@
 # Historia zmian
 
+## 0.4.0
+
+- Ceny gemów z Remnantów. Osobne wyceny dla Skill Level 20, Skill bez poziomu oraz Support. W panelu F8 widać datę i liczbę wycen.
+- Ceny ofertowe gemów z [PoE2 Oracle](https://github.com/mttzzz/poe2-oracle), kursy walut i pozostałe kategorie z poe.ninja. Tylko ligi dostępne w danym źródle. Sprawdź ligę i poczekaj na dane przed pierwszym skanem.
+- Poprawiono odczyt przy pasku przewijania i dolnej krawędzi listy. Dla Verisium Pile pojawia się cena za sztukę poza rankingiem.
+- Pobierz **Aurum-Remnants-Setup.exe** lub wybierz F8 → Aktualizacje z GitHuba → Sprawdź teraz. Pliki mają poświadczenie GitHub Actions, brak podpisu Authenticode.
+
 ## 0.3.0
 
 - Pobierz **Aurum-Remnants-Setup.exe** i zamknij poprzednią wersję. Instalator doda skrót w menu Start. Profil pozostaje na komputerze.
